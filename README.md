@@ -1,21 +1,25 @@
 # 🤖 AI Code Analysis Platform
 
-> **Intelligent code review with Salesforce/CodeT5-small AI model**
+> **Smarter code reviews powered by AI**
+> Lightweight, fast, and intelligent — built with the Salesforce CodeT5-small model.
 
-A modern code analysis platform that combines static analysis with AI-powered suggestions for comprehensive code review and educational feedback.
+A next-gen code analysis tool that merges **static analysis** with **AI-assisted insights**, helping developers write cleaner, more efficient, and maintainable code.
 
-## ✨ Features
+---
 
-- 🔍 **Multi-language Support**: Python, JavaScript, Java, C++
-- 🤖 **AI-Powered Suggestions**: Using Salesforce/CodeT5-small model
-- 📊 **Quality Metrics**: Lines of code, issue count, quality score
-- 🎯 **Smart Issue Detection**: Syntax errors, conventions, best practices
-- ⚡ **Fast Analysis**: Optimized for speed with ~60MB model
-- 🌐 **Modern UI**: React frontend with Tailwind CSS
+## ✨ Highlights
 
-## 🚀 Quick Start
+* 🔍 **Supports Multiple Languages** – Python, JavaScript, Java, and C++
+* 🤖 **AI-Generated Feedback** – Uses CodeT5-small for intelligent code suggestions
+* 📊 **Code Quality Dashboard** – View lines of code, issues, and quality score
+* 🧠 **Smart Detection** – Spots syntax errors, poor practices, and performance risks
+* ⚡ **Lightweight Model (~60 MB)** – Runs smoothly even on CPU
 
-### Backend (FastAPI + CodeT5)
+---
+
+## 🚀 Getting Started
+
+### 🧩 Backend Setup (FastAPI)
 
 ```bash
 cd backend
@@ -23,9 +27,9 @@ pip install -r requirements.txt
 python start.py
 ```
 
-The API will be available at `http://localhost:8000`
+API runs at **[http://localhost:8000](http://localhost:8000)**
 
-### Frontend (React + Vite)
+### 💻 Frontend Setup (React + Vite)
 
 ```bash
 cd frontend
@@ -33,118 +37,128 @@ npm install
 npm run dev
 ```
 
-The app will be available at `http://localhost:3000`
+Web app runs at **[http://localhost:3000](http://localhost:3000)**
 
-## 📦 Architecture
+---
+
+## 🧱 Project Structure
 
 ```
 codethon/
-├── backend/                 # FastAPI backend
+├── backend/
 │   ├── app/
-│   │   ├── main.py         # FastAPI application
-│   │   ├── models/         # Pydantic schemas
-│   │   ├── services/       # Business logic
-│   │   └── analyzers/      # Code analyzers
-│   ├── requirements.txt    # Python dependencies
-│   └── start.py           # Startup script
+│   │   ├── main.py          # FastAPI entry point
+│   │   ├── analyzers/       # Core code analyzers
+│   │   ├── models/          # Pydantic schemas
+│   │   └── services/        # Business logic
+│   ├── requirements.txt
+│   └── start.py
 │
-└── frontend/               # React frontend
+└── frontend/
     ├── src/
-    │   ├── components/     # React components
-    │   ├── services/       # API clients
-    │   └── hooks/          # Custom hooks
-    ├── package.json        # Node dependencies
-    └── vite.config.js      # Vite configuration
+    │   ├── components/      # UI components
+    │   ├── services/        # API handlers
+    │   └── hooks/           # Custom React hooks
+    ├── package.json
+    └── vite.config.js
 ```
 
-## 🛡️ API Endpoints
+---
 
-- `GET /` - Welcome message
-- `POST /analyze` - Analyze code with AI suggestions
-- `GET /health` - Health check with model status
-- `GET /languages` - Supported programming languages
-- `GET /docs` - Interactive API documentation
+## 🧠 AI Model Info
 
-## 🤖 AI Model Details
+**Model:** `Salesforce/CodeT5-small`
 
-**Salesforce/CodeT5-small**
-- 📊 Type: Seq2Seq transformer
-- 💾 Size: ~60 MB
-- ⚡ Speed: Very fast on CPU
-- 💡 Purpose: Code explanations, suggestions, summaries
+* Type: Sequence-to-Sequence Transformer
+* Size: ~60 MB
+* Optimized for CPU inference
+* Ideal for: Code summarization, bug hints, and improvement suggestions
 
-## 🔧 Development
+---
 
-### Backend Development
-```bash
-cd backend
-pip install -r requirements.txt
-python -m app.main  # Development server with auto-reload
-```
+## 🛡️ API Overview
 
-### Frontend Development
-```bash
-cd frontend
-npm run dev  # Development server with hot reload
-```
+| Method | Endpoint     | Description                      |
+| :----- | :----------- | :------------------------------- |
+| GET    | `/`          | Welcome message                  |
+| POST   | `/analyze`   | Analyze code and get AI feedback |
+| GET    | `/languages` | Supported languages              |
+| GET    | `/health`    | API & model status               |
+| GET    | `/docs`      | Interactive Swagger docs         |
 
-## 📝 Example Usage
+---
 
-### Python Code Analysis
-```python
-# POST /analyze
+## 🧪 Example Request
+
+**POST** `/analyze`
+
+```json
 {
   "language": "python",
-  "code": "def hello():\n    print('Hello World')",
+  "code": "def greet():\n    print('Hello, World!')",
   "get_suggestions": true
 }
 ```
 
-### Response
+**Response**
+
 ```json
 {
   "language": "python",
   "lines_of_code": 2,
   "issues_count": 0,
-  "quality_score": 95,
+  "quality_score": 96,
   "issues": [],
   "suggestions": [
     {
       "title": "Code Summary",
-      "description": "Simple function that prints a greeting message"
+      "description": "A simple function that prints a greeting."
     }
   ],
-  "analysis_time": 0.45
+  "analysis_time": 0.42
 }
 ```
 
-## 🎨 Tech Stack
+---
 
-**Backend:**
-- FastAPI - Modern Python web framework
-- CodeT5-small - AI model for code analysis
-- Pydantic - Data validation
-- Uvicorn - ASGI server
+## 🧩 Tech Stack
 
-**Frontend:**
-- React 18 - UI library
-- Vite - Build tool
-- Tailwind CSS - Styling
-- Lucide React - Icons
-- Axios - HTTP client
+**Backend:** FastAPI · CodeT5-small · Uvicorn · Pydantic
+**Frontend:** React 18 · Vite · Tailwind CSS · Axios · Lucide Icons
+
+---
+
+## 🧠 Development Mode
+
+### Backend (Auto-reload)
+
+```bash
+cd backend
+python -m app.main
+```
+
+### Frontend (Hot reload)
+
+```bash
+cd frontend
+npm run dev
+```
+
+---
 
 ## 🤝 Contributing
 
 1. Fork the repository
 2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## 📄 License
-
-This project is licensed under the MIT License.
+3. Make and test your changes
+4. Open a pull request
 
 ---
 
-Made with ❤️ for better code quality
+## 📄 License
+
+Licensed under the **MIT License**.
+Feel free to use, modify, and share.
+
+
+
